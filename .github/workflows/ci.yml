@@ -1,0 +1,28 @@
+name: Build and verify keyless demo
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - name: Start fresh Docker demo without secrets
+        run: docker compose up -d --build --wait
+      - name: Verify application and provider-free health
+        run: |
+          curl --fail http://localhost:3000/api/health
+          curl --fail http://localhost:3000/ | grep -q BolSetu
+          curl --fail http://localhost:3000/downloads/bolsetu-extension.zip -o /tmp/extension.zip
+      - if: always()
+        run: docker compose down
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bolsetu-chrome-extension
+          path: dist/downloads/bolsetu-extension.zip

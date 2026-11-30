@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>BolSetu native HTML test fixture</title></head>
+<body><main><h1>Native HTML form fixture</h1><p>Local synthetic data only.</p><form id="native-form">
+<label for="name">Full name</label><input id="name" required/>
+<label for="district">District</label><select id="district" required><option value="">Choose</option><option value="varanasi">Varanasi</option></select>
+<button type="submit">Submit request</button>
+</form></main><script>window.fixtureEvents=[];document.querySelector("form").addEventListener("input",e=>window.fixtureEvents.push(e.type));document.querySelector("form").addEventListener("change",e=>window.fixtureEvents.push(e.type));document.querySelector("form").addEventListener("submit",e=>{e.preventDefault();window.fixtureSubmitted=true;});</script></body></html>

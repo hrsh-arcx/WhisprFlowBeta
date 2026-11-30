@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "BolSetu — Voice Companion & Scam Shield",
+  "version": "1.0.0",
+  "icons": {"16":"icon-16.png","32":"icon-32.png","48":"icon-48.png","128":"icon-128.png"},
+  "description": "Speak naturally, review every detail, and keep a trusted family member close.",
+  "permissions": ["activeTab", "scripting", "storage", "sidePanel"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "host_permissions": ["http://localhost:3000/*", "http://127.0.0.1:3000/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Open BolSetu (Alt+B)" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "commands": {
+    "activate-bolsetu": {
+      "suggested_key": { "default": "Alt+B" },
+      "description": "Open BolSetu on the current page"
+    }
+  },
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'self'; connect-src http: https: ws: wss:;" }
+}

@@ -1,0 +1,8 @@
+{
+  "expo": {
+    "name": "BolSetu", "slug": "bolsetu", "version": "1.0.0", "orientation": "portrait",
+    "userInterfaceStyle": "light", "newArchEnabled": true, "icon": "./assets/icon.png",
+    "android": { "package": "in.bolsetu.companion", "permissions": ["RECORD_AUDIO", "VIBRATE"], "usesCleartextTraffic": true },
+    "plugins": ["expo-dev-client", "expo-secure-store", "./plugins/with-local-network.cjs", ["expo-speech-recognition", { "microphonePermission": "Allow BolSetu to hear the details you choose to speak.", "speechRecognitionPermission": "Allow BolSetu to transcribe your spoken form details." }]]
+  }
+}

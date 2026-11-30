@@ -1,0 +1,29 @@
+{
+  "name": "bolsetu",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": ["apps/web", "apps/server", "apps/extension", "packages/*"],
+  "engines": { "node": ">=22.15.0" },
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev -w @bolsetu/server\" \"npm run dev -w @bolsetu/web\"",
+    "build": "npm run build -w @bolsetu/web && npm run build -w @bolsetu/extension && node scripts/build.mjs",
+    "start": "node dist/server.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "npm run typecheck && npm test && npm run build",
+    "mobile:install": "npm --prefix apps/mobile install",
+    "mobile:start": "npm --prefix apps/mobile start"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.1",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.0.12",
+    "@types/react-dom": "^19.0.4",
+    "concurrently": "^9.1.2",
+    "esbuild": "^0.25.2",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}

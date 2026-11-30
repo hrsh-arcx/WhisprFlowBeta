@@ -1,0 +1,35 @@
+services:
+  bolsetu:
+    build: .
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "3000"
+      PLANNER_PROVIDER: "${PLANNER_PROVIDER:-auto}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-}"
+      GNANI_API_KEY: "${GNANI_API_KEY:-}"
+      GNANI_STT_URL: "${GNANI_STT_URL:-https://api.vachana.ai/stt/v3}"
+      GNANI_TTS_URL: "${GNANI_TTS_URL:-https://api.vachana.ai/api/v1/tts/inference}"
+      GNANI_VOICE: "${GNANI_VOICE:-Nalini}"
+      ALLOWED_ORIGINS: "${ALLOWED_ORIGINS:-}"
+    init: true
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+  android-build:
+    profiles: ["android"]
+    build:
+      context: .
+      dockerfile: Dockerfile.android
+    environment:
+      ANDROID_ARCHITECTURES: "${ANDROID_ARCHITECTURES:-arm64-v8a,x86_64}"
+    volumes:
+      - android-sdk:/opt/android-sdk
+      - android-gradle:/root/.gradle
+      - android-work:/build
+      - ./artifacts:/output
+volumes:
+  android-sdk:
+  android-gradle:
+  android-work:

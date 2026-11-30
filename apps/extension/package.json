@@ -1,0 +1,6 @@
+{
+  "name": "@bolsetu/extension", "version": "1.0.0", "private": true, "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "@bolsetu/core": "*", "@bolsetu/dom-bridge": "*", "@bolsetu/speech": "*", "socket.io-client": "^4.8.1" },
+  "devDependencies": { "@types/chrome": "^0.0.313" }
+}
